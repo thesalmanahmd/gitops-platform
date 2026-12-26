@@ -1,0 +1,25 @@
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: demo
+spec:
+  mtls:
+    mode: STRICT
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: podinfo
+  namespace: demo
+spec:
+  selector:
+    matchLabels: {app: podinfo}
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            namespaces: [demo]
+      to:
+        - operation:
+            methods: [GET]
