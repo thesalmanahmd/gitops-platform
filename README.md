@@ -50,6 +50,16 @@ Remove it with `kind delete cluster --name platform`.
 
 To add monitoring, run `kubectl apply -f optional/monitoring.yaml`.
 
+## Where it fits
+
+| Stage | Project |
+|---|---|
+| **DevSecOps:** build, scan and sign | [devsecops-pipeline](https://github.com/thesalmanahmd/devsecops-pipeline) |
+| **DevOps:** deploy from Git and repair drift | This project |
+| **AIOps:** diagnose and respond | [agentic-incident-response](https://github.com/thesalmanahmd/agentic-incident-response) |
+
+Each one runs on its own.
+
 ## Before production
 
 This is a single-cluster demo. A real platform also needs single sign-on, secret management, a highly available control plane, backups and restricted Argo CD projects.
